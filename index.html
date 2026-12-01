@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ekatra — Collaborative AI Workspace</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--line:#e7e9f0;--ink:#191b26;--muted:#818594;--purple:#635bff;--purple2:#5149df;--soft:#f0efff;--green:#279765;--dark:#11131a;--shadow:0 12px 35px rgba(30,34,60,.07)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{height:100vh;display:grid;grid-template-columns:238px minmax(380px,1fr) 286px}.sidebar{background:var(--dark);color:white;padding:21px 14px;display:flex;flex-direction:column;min-height:0}.brand{display:flex;align-items:center;gap:10px;padding:0 9px 27px}.brandmark{height:33px;width:33px;border-radius:10px;background:linear-gradient(135deg,#9992ff,#5c54ed);display:grid;place-items:center;font-weight:850}.brandname{font-size:21px;font-weight:780;letter-spacing:-.7px}.ws-label,.nav-label{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:#777c8b;font-weight:750;margin:0 9px 10px}.workspace-select{width:100%;border:1px solid #2a2d39;background:#1b1e28;color:#fff;border-radius:9px;padding:9px;display:flex;align-items:center;gap:9px;text-align:left;margin-bottom:24px}.ws-icon{width:28px;height:28px;border-radius:7px;background:var(--purple);display:grid;place-items:center;font-size:11px;font-weight:800}.ws-name{font-size:11px;font-weight:700}.ws-sub{font-size:9px;color:#8d91a0;margin-top:2px}.nav{display:grid;gap:4px}.nav button{border:0;background:transparent;color:#a1a4b0;text-align:left;padding:10px 11px;border-radius:8px;font-size:12px;display:flex;gap:11px;align-items:center}.nav button:hover,.nav button.active{background:#20232e;color:#fff}.nav-ico{width:16px;text-align:center;font-size:14px}.side-bottom{margin-top:auto}.invite-card{background:linear-gradient(135deg,#25283b,#191b25);border:1px solid #303342;border-radius:11px;padding:13px;margin-bottom:15px}.invite-card b{font-size:11px}.invite-card p{font-size:9px;line-height:1.5;color:#999cab;margin:5px 0 10px}.small-primary{background:var(--purple);color:white;border:0;border-radius:7px;padding:8px 11px;font-size:10px;font-weight:700}.profile{border-top:1px solid #292c37;padding:14px 5px 0;display:flex;align-items:center;gap:9px}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:800;flex-shrink:0;background:#e5e3ff;color:#514bd1}.avatar.green{background:#ddf1e7;color:#28794f}.avatar.orange{background:#ffe7dc;color:#a85c3d}.profile-name{font-size:11px;font-weight:700}.profile-sub{font-size:9px;color:#858997;margin-top:2px}.main{display:flex;flex-direction:column;min-width:0;background:#fbfcfe}.topbar{height:66px;flex-shrink:0;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px}.crumb{font-size:11px;color:var(--muted)}.crumb strong{color:var(--ink)}.top-right{display:flex;align-items:center;gap:12px}.connection{font-size:9px;color:var(--green);background:#eff9f3;border:1px solid #d9efe2;border-radius:20px;padding:6px 9px}.connection:before{content:"";display:inline-block;width:6px;height:6px;background:#39a96e;border-radius:50%;margin-right:6px}.icon-button{border:0;background:transparent;color:#777b88;padding:7px;font-size:15px}.main-scroll{overflow:auto;flex:1;padding:31px 42px 40px}.page{max-width:850px;margin:auto}.page-head{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:24px}.eyebrow{font-size:9px;text-transform:uppercase;letter-spacing:1.2px;color:#7771e8;font-weight:800;margin-bottom:8px}.page-head h1{font-size:27px;letter-spacing:-1px;margin:0 0 7px}.page-head p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.primary{background:var(--purple);border:0;color:#fff;border-radius:8px;padding:10px 14px;font-size:11px;font-weight:750;white-space:nowrap}.primary:hover,.small-primary:hover{background:var(--purple2)}.secondary{background:#fff;border:1px solid var(--line);color:#555967;border-radius:8px;padding:9px 12px;font-size:10px;font-weight:650}.context-banner{display:flex;gap:11px;padding:13px 15px;border:1px solid #e0def8;background:#f8f7ff;border-radius:11px;margin-bottom:20px}.spark{width:28px;height:28px;border-radius:8px;background:#e8e6ff;color:#625be6;display:grid;place-items:center;flex-shrink:0}.banner-title{font-size:10px;color:#5e57d5;font-weight:800;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}.banner-copy{font-size:10px;color:#747686;line-height:1.55}.chat-list{display:grid;gap:17px}.message{display:flex;gap:10px;max-width:92%}.message.mine{margin-left:auto;flex-direction:row-reverse}.message .avatar{border-radius:9px}.message-body{min-width:0}.message-name{font-size:10px;font-weight:750;margin:0 0 5px 1px}.message.mine .message-name{text-align:right}.bubble{background:white;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:11px;line-height:1.65;color:#505360;box-shadow:0 2px 7px #1b1e2905}.message.mine .bubble{background:var(--purple);border-color:var(--purple);color:white}.time{font-size:8px;color:#a0a3ad;margin:5px 2px 0}.message.mine .time{text-align:right}.code{background:#171923;color:#d9dcef;padding:10px;border-radius:7px;font:10px/1.7 ui-monospace,monospace;margin-top:8px;white-space:pre-wrap}.composer{margin-top:23px;background:#fff;border:1px solid #dfe2e9;border-radius:12px;padding:11px;box-shadow:0 5px 25px #1e23370a}.composer textarea{width:100%;height:53px;resize:vertical;border:0;outline:0;font-size:11px;color:#343741}.composer textarea::placeholder{color:#a0a3ad}.composer-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #f0f1f4;padding-top:9px}.composer-hint{font-size:9px;color:#999daa}.composer-actions{display:flex;align-items:center;gap:8px}.composer-actions select{border:1px solid var(--line);border-radius:6px;padding:6px;font-size:9px;color:#6b6e7b;background:#fff}.send{background:var(--purple);color:white;border:0;border-radius:7px;padding:7px 12px;font-size:10px;font-weight:750}.right{background:#fff;border-left:1px solid var(--line);padding:23px 17px;overflow:auto}.panel{margin-bottom:27px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel-head h3{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#777b86;margin:0}.link-button{border:0;background:transparent;color:var(--purple);font-size:9px;font-weight:750}.members{display:flex;align-items:center}.members .avatar{border:2px solid white;margin-left:-6px;width:29px;height:29px}.members .avatar:first-child{margin-left:0}.online{font-size:9px;color:#9699a4;margin-left:8px}.card{border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:8px}.card-title{font-size:10px;font-weight:750;margin-bottom:5px}.card-copy{font-size:9px;color:#858894;line-height:1.55}.tag{display:inline-block;background:#f0efff;color:#625bd4;font-size:8px;padding:4px 6px;border-radius:5px;margin-top:7px}.activity{display:flex;gap:9px;margin-bottom:13px}.activity-dot{width:6px;height:6px;border-radius:50%;background:#c8cbd4;margin-top:5px}.activity-text{font-size:9px;line-height:1.5;color:#777b86}.activity-text b{color:#343742}.activity-time{display:block;color:#adb0b9;font-size:8px;margin-top:2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat,.content-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px}.stat-label{font-size:9px;color:var(--muted)}.stat-value{font-size:22px;font-weight:780;margin-top:6px;letter-spacing:-.7px}.stat-note{font-size:9px;color:#9699a4;margin-top:4px}.content-card{margin-top:14px}.content-card h3{font-size:12px;margin:0 0 10px}.row-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid #f0f1f4}.row-item:first-of-type{border-top:0}.row-main{min-width:0}.row-title{font-size:10px;font-weight:700}.row-sub{font-size:9px;color:#8b8e99;margin-top:4px}.pill{font-size:8px;border-radius:20px;padding:5px 8px;background:#f1f0ff;color:#635be1;white-space:nowrap}.pill.green{background:#edf8f1;color:#27885b}.pill.gray{background:#f1f2f5;color:#777b86}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:10px;font-weight:700;color:#555967}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;outline:0;background:#fff}.field textarea{min-height:95px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#aaa5ff;box-shadow:0 0 0 3px #635bff12}.empty{padding:30px;text-align:center;color:#9295a0;font-size:11px}.notice{font-size:9px;line-height:1.55;color:#7c7f8a;background:#f7f8fb;border-radius:8px;padding:10px;margin-top:12px}.hidden{display:none!important}.modal-backdrop{position:fixed;inset:0;background:#11131a70;display:grid;place-items:center;padding:20px;z-index:10}.modal{width:min(440px,100%);background:#fff;border-radius:14px;padding:20px;box-shadow:var(--shadow)}.modal h2{font-size:17px;margin:0 0 7px}.modal p{font-size:10px;color:var(--muted);line-height:1.5;margin:0 0 16px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20222c;color:white;padding:10px 15px;border-radius:8px;font-size:10px;z-index:20;box-shadow:var(--shadow)}.config-badge{font-size:8px;background:#fff4df;color:#9a6718;padding:5px 7px;border-radius:5px;margin-top:8px;display:inline-block}
+@media(max-width:1100px){.app{grid-template-columns:215px minmax(350px,1fr)}.right{display:none}}@media(max-width:700px){body{height:auto;min-height:100vh;overflow:auto}.app{height:auto;min-height:100vh;display:block}.sidebar{display:none}.main{min-height:100vh}.topbar{height:57px;padding:0 15px}.main-scroll{padding:24px 15px}.page-head h1{font-size:23px}.page-head{align-items:flex-start}.grid{grid-template-columns:1fr 1fr}.message{max-width:100%}.connection{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brandmark">E</div><div class="brandname">Ekatra</div></div>
+    <div class="ws-label">Workspace</div>
+    <button class="workspace-select" id="workspaceButton"><span class="ws-icon">E</span><span><div class="ws-name">Ekatra Project</div><div class="ws-sub">Team workspace</div></span><span style="margin-left:auto;color:#8b8e9a">⌄</span></button>
+    <div class="nav-label">Workspace</div>
+    <nav class="nav">
+      <button class="active" data-page="overview"><span class="nav-ico">⌂</span>Overview</button>
+      <button data-page="chat"><span class="nav-ico">✦</span>AI Workspace</button>
+      <button data-page="conversations"><span class="nav-ico">◉</span>Conversations</button>
+      <button data-page="context"><span class="nav-ico">▣</span>Project Context</button>
+      <button data-page="tasks"><span class="nav-ico">✓</span>Tasks</button>
+      <button data-page="settings"><span class="nav-ico">⚙</span>Settings & Integrations</button>
+    </nav>
+    <div class="side-bottom">
+      <div class="invite-card"><b>Build together.</b><p>Keep your team and AI working from the same context.</p><button class="small-primary" id="inviteBtn">Invite teammate</button></div>
+      <div class="profile"><div class="avatar" id="userAvatar">PS</div><div><div class="profile-name" id="userName">Pratyaksh</div><div class="profile-sub" id="userSub">Workspace member</div></div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div class="crumb">Ekatra Project&nbsp; / &nbsp;<strong id="breadcrumb">Overview</strong></div><div class="top-right"><span class="connection" id="connectionStatus">Demo mode · Local storage</span><button class="icon-button" id="helpBtn" title="Help">ⓘ</button><button class="icon-button" id="profileBtn" title="Profile">◉</button></div></header>
+    <div class="main-scroll"><div class="page" id="page"></div></div>
+  </main>
+  <aside class="right">
+    <section class="panel"><div class="panel-head"><h3>Team</h3><button class="link-button" id="teamManage">Manage</button></div><div class="members"><div class="avatar">PS</div><div class="avatar green">SW</div><div class="avatar orange">AS</div><span class="online">3 members</span></div></section>
+    <section class="panel"><div class="panel-head"><h3>Project context</h3><button class="link-button" data-go="context">View all</button></div><div id="sideContext"></div></section>
+    <section class="panel"><div class="panel-head"><h3>Recent activity</h3></div><div id="activityList"></div></section>
+  </aside>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+
+const DEFAULT_STATE={
+  profile:{name:"Pratyaksh",email:"pratyaksh@example.com"},
+  project:{name:"Ekatra Project",description:"A collaborative AI workspace where teams build and debug using shared project context."},
+  context:[
+    {id:"c1",title:"Project Goal",body:"Build a shared AI workspace that allows teams to collaborate using common project context.",tag:"Core context"},
+    {id:"c2",title:"Tech Stack",body:"Frontend: HTML/CSS/JavaScript. Google services: Gemini API, Firebase Authentication and Firestore (when configured).",tag:"Technical"},
+    {id:"c3",title:"Current Focus",body:"Connect shared project context to AI requests and make collaboration easier.",tag:"Active"}
+  ],
+  tasks:[
+    {id:"t1",title:"Build shared workspace UI",assignee:"Pratyaksh",status:"Done"},
+    {id:"t2",title:"Configure Firestore data model",assignee:"Shiwang",status:"In progress"},
+    {id:"t3",title:"Connect Gemini contextual endpoint",assignee:"Arham",status:"In progress"}
+  ],
+  messages:[
+    {id:"m1",role:"ai",name:"Ekatra AI",text:"Welcome to the shared Ekatra workspace. I can help the team reason about the same project context. Ask a question or add context for everyone to use.",time:"Just now"},
+    {id:"m2",role:"user",name:"Pratyaksh",text:"Can we make the AI understand the same project context that the rest of the team is using?",time:"2 min ago"},
+    {id:"m3",role:"member",name:"Shiwang",text:"Yes. Store project context centrally and retrieve the relevant information whenever an AI request is made.",time:"1 min ago"},
+    {id:"m4",role:"ai",name:"Ekatra AI",text:"Exactly. A shared context layer helps teammates work from the same project knowledge instead of rebuilding context in separate conversations.",time:"Just now"}
+  ],
+  activity:[
+    {name:"Shiwang",action:"updated the project context",time:"1 minute ago"},
+    {name:"Pratyaksh",action:"opened the AI workspace",time:"3 minutes ago"},
+    {name:"Arham",action:"added a technical decision",time:"12 minutes ago"}
+  ]
+};
+const STORE_KEY="ekatra_frontend_v1";
+let state=loadState(),currentPage="overview",firebaseApp=null,db=null,auth=null;
+let firebaseReady=false;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function loadState(){try{return {...structuredClone(DEFAULT_STATE),...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch{return structuredClone(DEFAULT_STATE)}}
+function saveState(){localStorage.setItem(STORE_KEY,JSON.stringify(state));renderSide();if(firebaseReady)syncProject().catch(e=>console.warn("Firestore sync:",e))}
+function toast(msg){$("#toastRoot").innerHTML=`<div class="toast">${esc(msg)}</div>`;setTimeout(()=>$("#toastRoot").innerHTML="",2600)}
+function initials(name){return (name||"User").split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase()}
+function addActivity(name,action){state.activity.unshift({name,action,time:"Just now"});state.activity=state.activity.slice(0,8);saveState()}
+function go(page){currentPage=page;document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));$("#breadcrumb").textContent=({overview:"Overview",chat:"AI Workspace",conversations:"Conversations",context:"Project Context",tasks:"Tasks",settings:"Settings & Integrations"})[page];render()}
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+function renderSide(){
+  $("#sideContext").innerHTML=state.context.slice(0,3).map(c=>`<div class="card"><div class="card-title">${esc(c.title)}</div><div class="card-copy">${esc(c.body)}</div><span class="tag">${esc(c.tag||"Shared")}</span></div>`).join("")||'<div class="empty">No context added yet.</div>';
+  $("#activityList").innerHTML=state.activity.slice(0,5).map(a=>`<div class="activity"><span class="activity-dot"></span><div class="activity-text"><b>${esc(a.name)}</b> ${esc(a.action)}<span class="activity-time">${esc(a.time)}</span></div></div>`).join("");
+  $("#userName").textContent=state.profile.name;$("#userAvatar").textContent=initials(state.profile.name);$("#userSub").textContent=state.profile.email||"Workspace member";
+}
+function pageHead(kicker,title,desc,button=""){return `<div class="page-head"><div><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></div>${button}</div>`}
+function render(){
+ renderSide();const root=$("#page");
+ if(currentPage==="overview")root.innerHTML=pageHead("Team workspace","Good evening, team.","One shared place for your team and AI to think, build and solve problems.",'<button class="primary" data-action="new-chat">＋ New conversation</button>')+
+ `<div class="context-banner"><div class="spark">✦</div><div><div class="banner-title">Shared AI context</div><div class="banner-copy">${esc(state.project.description)} The information in Project Context can be used to ground AI responses.</div></div></div>
+ <div class="grid"><div class="stat"><div class="stat-label">Team members</div><div class="stat-value">3</div><div class="stat-note">Pratyaksh · Shiwang · Arham</div></div><div class="stat"><div class="stat-label">Shared context items</div><div class="stat-value">${state.context.length}</div><div class="stat-note">Available to the workspace</div></div><div class="stat"><div class="stat-label">Project tasks</div><div class="stat-value">${state.tasks.length}</div><div class="stat-note">${state.tasks.filter(t=>t.status==="Done").length} completed</div></div><div class="stat"><div class="stat-label">Conversation messages</div><div class="stat-value">${state.messages.length}</div><div class="stat-note">In this demo workspace</div></div></div>
+ <div class="content-card"><h3>Recent conversations</h3>${state.messages.slice(-3).reverse().map(m=>`<div class="row-item"><div class="row-main"><div class="row-title">${esc(m.name)}</div><div class="row-sub">${esc(m.text.slice(0,95))}${m.text.length>95?"…":""}</div></div><span class="pill">${m.role==="ai"?"AI":"Team"}</span></div>`).join("")}<button class="secondary" data-action="open-chat">Open AI workspace →</button></div>
+ <div class="content-card"><h3>Project tasks</h3>${taskRows(3)}<button class="secondary" data-go="tasks">View all tasks →</button></div>`;
+ else if(currentPage==="chat"||currentPage==="conversations")root.innerHTML=pageHead("Shared conversation","AI Workspace","Your team and Ekatra AI can collaborate using the same project context.",'<button class="secondary" data-action="clear-chat">Clear demo chat</button>')+
+ `<div class="context-banner"><div class="spark">✦</div><div><div class="banner-title">Context is shared</div><div class="banner-copy">${state.context.length} context items are available. Edit them in Project Context to shape future AI responses.</div></div></div><div class="chat-list" id="chatList">${state.messages.map(messageHTML).join("")}</div>
+ <form class="composer" id="chatForm"><textarea id="chatInput" placeholder="Ask Ekatra AI about your project... (Enter to send, Shift+Enter for a new line)" required></textarea><div class="composer-foot"><span class="composer-hint">✦ AI can use the project's shared context</span><div class="composer-actions"><select id="aiMode"><option value="context">Use shared context</option><option value="general">General question</option></select><button class="send" type="submit">Send ↗</button></div></div></form>`;
+ else if(currentPage==="context")root.innerHTML=pageHead("Shared knowledge","Project Context","Add project decisions, requirements and technical information for the whole team.",'<button class="primary" data-action="add-context">＋ Add context</button>')+
+ `<div class="context-banner"><div class="spark">▣</div><div><div class="banner-title">One source of truth</div><div class="banner-copy">Context items are stored in this browser in demo mode. Configure Firebase in Settings to enable cloud persistence across devices.</div></div></div><div class="content-card">${state.context.length?state.context.map(c=>`<div class="row-item"><div class="row-main"><div class="row-title">${esc(c.title)}</div><div class="row-sub">${esc(c.body)}</div><span class="tag">${esc(c.tag||"Shared")}</span></div><button class="secondary" data-action="delete-context" data-id="${esc(c.id)}">Delete</button></div>`).join(""):'<div class="empty">No shared context yet. Add your first project note.</div>'}</div>`;
+ else if(currentPage==="tasks")root.innerHTML=pageHead("Team coordination","Project Tasks","Track work across the Ekatra team.",'<button class="primary" data-action="add-task">＋ Add task</button>')+`<div class="content-card"><h3>Task board</h3>${taskRows()}</div>`;
+ else if(currentPage==="settings")root.innerHTML=pageHead("Configuration","Settings & Integrations","Connect Google technologies and configure the AI service.",'')+
+ `<div class="content-card"><h3>Google Firebase</h3><p class="card-copy" style="margin-bottom:14px">Firebase Authentication and Cloud Firestore can provide sign-in and shared cloud persistence. Create a Firebase project, enable Authentication (Google provider) and Firestore, then paste your web app config below.</p>
+ <div class="field"><label>Firebase API key</label><input id="fbApiKey" placeholder="AIza..."></div><div class="field"><label>Auth domain</label><input id="fbAuthDomain" placeholder="your-project.firebaseapp.com"></div><div class="field"><label>Project ID</label><input id="fbProjectId" placeholder="your-project-id"></div><div class="field"><label>App ID</label><input id="fbAppId" placeholder="1:...:web:..."></div><button class="primary" data-action="connect-firebase">Connect Firebase</button><button class="secondary" data-action="google-signin" style="margin-left:7px">Sign in with Google</button><div class="notice">For production, configure Firestore security rules and restrict authorised users. Do not commit credentials or expose privileged service-account keys.</div></div>
+ <div class="content-card"><h3>Gemini AI integration</h3><p class="card-copy" style="margin-bottom:14px">Set the URL of your backend endpoint. The frontend sends the user message and selected shared context to this endpoint. Your server should call Gemini using a secret API key stored server-side.</p><div class="field"><label>Secure AI backend endpoint</label><input id="aiEndpoint" placeholder="https://your-domain.com/api/chat"></div><button class="primary" data-action="save-ai">Save AI endpoint</button><div class="notice">A browser-only HTML file cannot safely protect a Gemini API key. Do not place a production API key in this page. The endpoint should validate the user, apply rate limits and call the Gemini API on the server.</div></div>
+ <div class="content-card"><h3>Workspace profile</h3><div class="field"><label>Your display name</label><input id="profileName" value="${esc(state.profile.name)}"></div><div class="field"><label>Email</label><input id="profileEmail" value="${esc(state.profile.email||"")}"></div><button class="primary" data-action="save-profile">Save profile</button></div>
+ <div class="content-card"><h3>Data & demo mode</h3><p class="card-copy">Your current demo data is saved in this browser's local storage.</p><button class="secondary" data-action="export">Export workspace JSON</button><button class="secondary" data-action="reset" style="margin-left:7px">Reset demo data</button><div class="config-badge">${firebaseReady?"Firebase connected":"Firebase not connected · Demo mode active"}</div></div>`;
+ bindPageActions();
+}
+function messageHTML(m){let mine=m.role==="user";let av=m.role==="ai"?"AI":initials(m.name);return `<div class="message ${mine?"mine":""}"><div class="avatar ${m.role==="member"?"green":""}">${esc(av)}</div><div class="message-body"><div class="message-name">${esc(m.name)}</div><div class="bubble">${esc(m.text).replace(/\n/g,"<br>")}</div><div class="time">${esc(m.time||"")}</div></div></div>`}
+function taskRows(limit=999){return state.tasks.slice(0,limit).map(t=>`<div class="row-item"><div class="row-main"><div class="row-title">${esc(t.title)}</div><div class="row-sub">Assigned to ${esc(t.assignee)}</div></div><button class="pill ${t.status==="Done"?"green":t.status==="In progress"?"":"gray"}" data-action="cycle-task" data-id="${esc(t.id)}" title="Click to change status">${esc(t.status)}</button></div>`).join("")||'<div class="empty">No tasks yet.</div>'}
+function bindPageActions(){
+ const form=$("#chatForm");if(form)form.addEventListener("submit",sendMessage);
+ const input=$("#chatInput");if(input)input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");if(!b)return;const a=b.dataset.action,id=b.dataset.id;
+ if(a==="new-chat"||a==="open-chat")go("chat");
+ if(a==="add-context")openModal("Add shared context",`<div class="field"><label>Title</label><input id="modalTitle" placeholder="e.g. API design decision"></div><div class="field"><label>Details</label><textarea id="modalBody" placeholder="Add information the team and AI should know..."></textarea></div><div class="field"><label>Category</label><input id="modalTag" placeholder="Technical, Requirements, Decision..."></div>`,()=>{let title=$("#modalTitle").value.trim(),body=$("#modalBody").value.trim();if(!title||!body)return toast("Please enter a title and details.");state.context.push({id:crypto.randomUUID(),title,body,tag:$("#modalTag").value.trim()||"Shared"});saveState();addActivity(state.profile.name,"added shared project context");render();toast("Context added to workspace.")});
+ if(a==="delete-context"){state.context=state.context.filter(c=>c.id!==id);saveState();render();toast("Context item deleted.")}
+ if(a==="add-task")openModal("Create a task",`<div class="field"><label>Task title</label><input id="modalTitle" placeholder="What needs to be done?"></div><div class="field"><label>Assignee</label><select id="modalAssignee"><option>Pratyaksh</option><option>Shiwang</option><option>Arham</option></select></div>`,()=>{let title=$("#modalTitle").value.trim();if(!title)return toast("Enter a task title.");state.tasks.push({id:crypto.randomUUID(),title,assignee:$("#modalAssignee").value,status:"To do"});saveState();addActivity(state.profile.name,"created a task");render();toast("Task created.")});
+ if(a==="cycle-task"){let t=state.tasks.find(x=>x.id===id);if(t){t.status=({"To do":"In progress","In progress":"Done","Done":"To do"})[t.status]||"To do";saveState();render()}}
+ if(a==="clear-chat"){if(confirm("Clear all messages in this demo conversation?")){state.messages=[];saveState();render()}}
+ if(a==="connect-firebase")connectFirebase();
+ if(a==="google-signin")googleSignIn();
+ if(a==="save-ai"){localStorage.setItem("ekatra_ai_endpoint",$("#aiEndpoint").value.trim());toast("AI endpoint saved.");}
+ if(a==="save-profile"){state.profile.name=$("#profileName").value.trim()||"Team member";state.profile.email=$("#profileEmail").value.trim();saveState();render();toast("Profile updated.");}
+ if(a==="export"){let blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ekatra-workspace.json";a.click();URL.revokeObjectURL(url)}
+ if(a==="reset"){if(confirm("Reset local demo workspace to its original sample data?")){state=structuredClone(DEFAULT_STATE);saveState();render();toast("Demo workspace reset.")}}
+});
+function openModal(title,body,onSave){$("#modalRoot").innerHTML=`<div class="modal-backdrop"><div class="modal"><h2>${esc(title)}</h2><p>This information will be added to the shared Ekatra workspace.</p>${body}<div class="modal-actions"><button class="secondary" id="modalCancel">Cancel</button><button class="primary" id="modalSave">Save</button></div></div></div>`;$("#modalCancel").onclick=()=>$("#modalRoot").innerHTML="";$("#modalSave").onclick=()=>{onSave();$("#modalRoot").innerHTML=""}}
+$("#inviteBtn").onclick=()=>openModal("Invite a teammate",`<div class="field"><label>Teammate email</label><input id="modalEmail" type="email" placeholder="teammate@example.com"></div><div class="notice">This frontend demo does not send invitations. In production, connect this action to an authenticated backend invitation flow.</div>`,()=>{let email=$("#modalEmail").value.trim();if(email)addActivity(state.profile.name,"prepared an invitation for "+email);toast("Invitation flow requires a backend service.")});
+$("#teamManage").onclick=()=>toast("Team management can be connected to Firebase Auth and Firestore.");
+$("#helpBtn").onclick=()=>toast("Ekatra demo: configure Firebase and a secure Gemini backend in Settings.");
+$("#profileBtn").onclick=()=>go("settings");
+$("#workspaceButton").onclick=()=>toast("You are viewing the Ekatra Project workspace.");
+
+async function sendMessage(e){
+ e.preventDefault();let input=$("#chatInput"),text=input.value.trim();if(!text)return;
+ state.messages.push({id:crypto.randomUUID(),role:"user",name:state.profile.name,text,time:"Just now"});input.value="";saveState();render();
+ let mode=$("#aiMode")?.value||"context";let endpoint=localStorage.getItem("ekatra_ai_endpoint");
+ if(endpoint){try{let response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,project:state.project,context:mode==="context"?state.context:[]})});if(!response.ok)throw new Error("AI endpoint returned "+response.status);let data=await response.json();addAIMessage(data.reply||data.text||"The AI endpoint returned no reply.");}catch(err){addAIMessage("I couldn't reach the configured AI service. Check your backend endpoint and server logs. ("+err.message+")");}}
+ else{addAIMessage("Your message has been added to the shared conversation. To receive live Gemini responses, configure a secure AI backend endpoint in Settings & Integrations. The selected project context ("+(mode==="context"?state.context.length:0)+" items) will be sent to that endpoint.");}
+}
+function addAIMessage(text){state.messages.push({id:crypto.randomUUID(),role:"ai",name:"Ekatra AI",text,time:"Just now"});saveState();render();$("#chatList")?.lastElementChild?.scrollIntoView({behavior:"smooth",block:"nearest"})}
+
+/* Firebase configuration. Paste your Firebase WEB APP config into these fields
+   via Settings. For production, consider moving config to environment-driven hosting. */
+async function connectFirebase(){
+ const cfg={apiKey:$("#fbApiKey")?.value.trim(),authDomain:$("#fbAuthDomain")?.value.trim(),projectId:$("#fbProjectId")?.value.trim(),appId:$("#fbAppId")?.value.trim()};
+ if(!cfg.apiKey||!cfg.authDomain||!cfg.projectId||!cfg.appId)return toast("Fill in all Firebase configuration fields.");
+ try{
+  if(!window.firebase)throw new Error("Firebase SDK failed to load. Check your internet connection.");
+  firebaseApp=firebase.apps.length?firebase.app():firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();firebaseReady=true;
+  $("#connectionStatus").textContent="Firebase connected";localStorage.setItem("ekatra_firebase_config",JSON.stringify(cfg));
+  await syncProject();toast("Firebase connected. Workspace data sync enabled.");render();
+ }catch(err){firebaseReady=false;toast("Firebase connection failed: "+err.message)}
+}
+async function syncProject(){
+ if(!firebaseReady||!db)return;
+ // Demo shared document path. Secure it with Firestore rules and authenticated membership.
+ await db.collection("ekatraWorkspaces").doc("ekatra-demo").set({project:state.project,context:state.context,tasks:state.tasks,messages:state.messages,updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});
+}
+async function googleSignIn(){
+ if(!auth){toast("Connect Firebase first in Settings.");return}
+ try{let provider=new firebase.auth.GoogleAuthProvider();let result=await auth.signInWithPopup(provider);state.profile.name=result.user.displayName||state.profile.name;state.profile.email=result.user.email||state.profile.email;saveState();render();toast("Signed in with Google.");}
+ catch(err){toast("Google sign-in failed: "+err.message)}
+}
+(function init(){
+ render();let cfg=localStorage.getItem("ekatra_firebase_config");
+ if(cfg&&window.firebase){try{let c=JSON.parse(cfg);firebaseApp=firebase.apps.length?firebase.app():firebase.initializeApp(c);auth=firebase.auth();db=firebase.firestore();firebaseReady=true;$("#connectionStatus").textContent="Firebase connected";}catch(e){console.warn(e)}}
+})();
+</script>
+</body>
+</html>
